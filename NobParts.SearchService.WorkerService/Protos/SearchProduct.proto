@@ -1,0 +1,32 @@
+syntax = "proto3";
+
+import "google/protobuf/wrappers.proto"; // Ensure this line is present
+
+service SearchProduct {
+    rpc SearchProducts (ProductSearchRequest) returns (ProductSearchResultList);
+}
+
+message ProductSearchRequest {
+    google.protobuf.StringValue searchTerm = 1;
+    string indexName = 2;
+    google.protobuf.Int32Value pageIndex = 3;
+    google.protobuf.Int32Value pageSize = 4;
+    google.protobuf.Int32Value productTypeId = 5;
+    repeated int32 categoryIds = 6;
+    repeated int32 manufacturerIds = 7;
+    google.protobuf.StringValue sku = 8;
+    google.protobuf.BoolValue published = 9;
+    bool  searchFuzzyIfReusltIsEmpty=10;
+}
+
+message ProductSearchResult {
+    int32 id=1;
+    string name = 2;
+    string productUrl = 3;
+    string productPictureUrl = 4;
+}
+
+message ProductSearchResultList {
+    repeated ProductSearchResult products=1;
+    int64 totalCount= 2 ;
+}
